@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="TRADIWO LLC is a US-registered e-commerce company specializing in online retail and global product distribution.">
+<meta name="keywords" content="e-commerce, online retail, product sourcing, global fulfillment, TRADIWO">
+<meta property="og:title" content="TRADIWO LLC — Global E-Commerce Solutions">
+<meta property="og:description" content="A modern e-commerce company delivering high-quality products to customers worldwide.">
+<meta property="og:type" content="website">
+<title>TRADIWO LLC — Global E-Commerce Solutions</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f1923'/><text x='5' y='23' font-family='Georgia,serif' font-size='16' font-weight='700' fill='white'>T</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0f1923;
+    --accent: #2563eb;
+    --accent-light: #dbeafe;
+    --text: #1a2332;
+    --text-mid: #4a5568;
+    --text-light: #718096;
+    --border: #e2e8f0;
+    --bg: #ffffff;
+    --bg-soft: #f8fafc;
+    --radius: 8px;
+    --radius-lg: 14px;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text); background: var(--bg);
+    font-size: 16px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+  .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px; color: var(--navy);
+    letter-spacing: 0.02em; text-decoration: none;
+  }
+  .logo span { color: var(--accent); }
+  .nav-links {
+    display: flex; align-items: center; gap: 36px; list-style: none;
+  }
+  .nav-links a {
+    font-size: 14px; font-weight: 500; color: var(--text-mid);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--navy); }
+  .nav-cta {
+    background: var(--navy); color: white !important;
+    padding: 9px 20px; border-radius: var(--radius);
+    font-weight: 500; transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--accent) !important; }
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    background: none; border: none; cursor: pointer; padding: 4px;
+  }
+  .hamburger span {
+    display: block; width: 22px; height: 2px;
+    background: var(--navy); border-radius: 2px;
+  }
+
+  /* ── PAGES ── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative; min-height: 580px;
+    display: flex; align-items: center; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=1800&q=85&auto=format&fit=crop');
+    background-size: cover; background-position: center;
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(110deg, rgba(10,18,32,0.91) 42%, rgba(10,18,32,0.48) 100%);
+  }
+  .hero-inner {
+    position: relative; z-index: 2;
+    padding: 100px 5% 90px; max-width: 680px;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.18);
+    color: #93c5fd; font-size: 12px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 5px 14px; border-radius: 100px; margin-bottom: 28px;
+  }
+  .hero-tag::before {
+    content: ''; width: 6px; height: 6px;
+    background: #3b82f6; border-radius: 50%;
+  }
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 5vw, 56px); line-height: 1.13;
+    color: white; margin-bottom: 22px; font-weight: 400;
+  }
+  .hero p {
+    font-size: 18px; color: rgba(255,255,255,0.77);
+    max-width: 520px; margin-bottom: 36px; line-height: 1.78;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 28px; border-radius: var(--radius);
+    font-size: 15px; font-weight: 500; text-decoration: none;
+    cursor: pointer; transition: all 0.2s; border: none;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-primary { background: var(--accent); color: white; }
+  .btn-primary:hover {
+    background: #1d4ed8; transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(37,99,235,0.35);
+  }
+  .btn-white { background: white; color: var(--navy); }
+  .btn-white:hover { background: #f1f5f9; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent; color: var(--navy);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--navy); background: var(--bg-soft); }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  /* ── TRUST BAR ── */
+  .trust-bar {
+    background: var(--navy);
+    padding: 18px 5%;
+    display: flex; justify-content: center; align-items: center;
+    gap: 48px; flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; font-weight: 500;
+    color: rgba(255,255,255,0.62); letter-spacing: 0.03em;
+  }
+  .trust-item svg { width: 16px; height: 16px; color: #3b82f6; flex-shrink: 0; }
+
+  /* ── SECTIONS ── */
+  section { padding: 80px 5%; }
+  .section-label {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 12px;
+  }
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 3.5vw, 40px); color: var(--navy);
+    line-height: 1.2; font-weight: 400; margin-bottom: 16px;
+  }
+  .section-sub {
+    font-size: 17px; color: var(--text-mid);
+    max-width: 520px; line-height: 1.7; margin-bottom: 52px;
+  }
+
+  /* ── ABOUT STRIP ── */
+  .about-strip {
+    background: var(--bg-soft);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 80px 5%;
+  }
+  .about-strip-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 72px; align-items: center;
+  }
+  .about-strip-text p {
+    color: var(--text-mid); font-size: 16px;
+    line-height: 1.85; margin-bottom: 18px;
+  }
+  .about-strip-visual { position: relative; }
+  .about-img-main {
+    width: 100%; height: 340px;
+    object-fit: cover; border-radius: var(--radius-lg); display: block;
+  }
+  .about-img-badge {
+    position: absolute; bottom: -20px; left: -20px;
+    background: white; border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px 20px;
+    box-shadow: 0 8px 32px rgba(15,25,35,0.1);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .about-img-badge-icon {
+    width: 40px; height: 40px;
+    background: var(--accent-light); border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .about-img-badge-icon svg { width: 18px; height: 18px; color: var(--accent); }
+  .about-img-badge-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px; color: var(--navy); line-height: 1;
+  }
+  .about-img-badge-label { font-size: 12px; color: var(--text-light); margin-top: 2px; }
+  .stat-row { display: flex; gap: 40px; flex-wrap: wrap; margin-top: 8px; }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px; color: var(--navy); line-height: 1; margin-bottom: 4px;
+  }
+  .stat-desc { font-size: 13px; color: var(--text-light); }
+
+  /* ── SERVICES ── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px; max-width: 1100px; margin: 0 auto;
+  }
+  .service-card {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .service-card:hover {
+    box-shadow: 0 8px 32px rgba(15,25,35,0.1);
+    transform: translateY(-3px);
+  }
+  .service-card-img {
+    width: 100%; height: 180px; object-fit: cover; display: block;
+  }
+  .service-card-body { padding: 24px; }
+  .service-icon {
+    width: 40px; height: 40px;
+    background: var(--accent-light); border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 14px;
+  }
+  .service-icon svg { width: 18px; height: 18px; color: var(--accent); }
+  .service-card h3 {
+    font-size: 17px; font-weight: 600;
+    color: var(--navy); margin-bottom: 8px;
+  }
+  .service-card p { font-size: 14px; color: var(--text-mid); line-height: 1.7; }
+
+  /* ── WHY US ── */
+  .why-section { background: var(--navy); }
+  .why-section .section-label { color: #93c5fd; }
+  .why-section h2 { color: white; }
+  .why-section .section-sub { color: #94a3b8; }
+  .why-layout {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 64px; align-items: center;
+  }
+  .why-img {
+    width: 100%; height: 420px;
+    object-fit: cover; border-radius: var(--radius-lg); opacity: 0.85;
+  }
+  .why-grid { display: flex; flex-direction: column; gap: 20px; }
+  .why-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius-lg);
+    padding: 22px 24px; display: flex; gap: 16px;
+  }
+  .why-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px; color: #3b82f6; line-height: 1;
+    flex-shrink: 0; padding-top: 2px;
+  }
+  .why-card h3 { font-size: 15px; font-weight: 600; color: white; margin-bottom: 6px; }
+  .why-card p { font-size: 14px; color: #94a3b8; line-height: 1.65; }
+
+  /* ── CTA BANNER ── */
+  .cta-banner {
+    position: relative; overflow: hidden;
+    min-height: 280px; display: flex; align-items: center;
+  }
+  .cta-banner-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1599202860130-f600f4948364?w=1800&q=85&auto=format&fit=crop');
+    background-size: cover; background-position: center 40%;
+  }
+  .cta-banner-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(100deg, rgba(37,99,235,0.93) 0%, rgba(15,25,35,0.89) 100%);
+  }
+  .cta-banner-inner {
+    position: relative; z-index: 2;
+    padding: 60px 5%; max-width: 1100px; margin: 0 auto; width: 100%;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 32px; flex-wrap: wrap;
+  }
+  .cta-banner h2 { color: white; margin-bottom: 8px; }
+  .cta-banner p { color: rgba(255,255,255,0.75); font-size: 16px; max-width: 460px; }
+
+  /* ── ABOUT PAGE ── */
+  .about-hero {
+    position: relative; min-height: 360px;
+    display: flex; align-items: center; overflow: hidden;
+  }
+  .about-hero-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1800&q=85&auto=format&fit=crop');
+    background-size: cover; background-position: center;
+  }
+  .about-hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(100deg, rgba(10,18,32,0.9) 50%, rgba(10,18,32,0.5) 100%);
+  }
+  .about-hero-inner {
+    position: relative; z-index: 2;
+    padding: 80px 5%; max-width: 1100px; margin: 0 auto;
+  }
+  .about-hero-inner .section-label { color: #93c5fd; }
+  .about-hero-inner h1 { color: white; margin-bottom: 16px; }
+  .about-hero-inner p { font-size: 18px; color: rgba(255,255,255,0.75); max-width: 540px; line-height: 1.8; }
+
+  .about-img-grid {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr;
+    grid-template-rows: 220px; gap: 12px;
+  }
+  .about-img-grid img {
+    width: 100%; height: 100%; object-fit: cover;
+    border-radius: var(--radius-lg); display: block;
+  }
+  .about-content {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr;
+    gap: 60px; align-items: start;
+  }
+  .about-content p {
+    font-size: 16px; color: var(--text-mid);
+    line-height: 1.85; margin-bottom: 20px;
+  }
+  .about-sidebar {
+    background: var(--bg-soft); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 28px 24px;
+  }
+  .about-sidebar h3 {
+    font-size: 13px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--text-light); margin-bottom: 16px;
+  }
+  .about-sidebar ul { list-style: none; }
+  .about-sidebar li {
+    font-size: 14px; color: var(--text-mid);
+    padding: 9px 0; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .about-sidebar li:last-child { border-bottom: none; }
+  .about-sidebar li::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--accent); border-radius: 50%; flex-shrink: 0;
+  }
+  .mission-block {
+    background: var(--navy); border-radius: var(--radius-lg);
+    padding: 36px 32px; margin-top: 32px;
+  }
+  .mission-block h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px; color: white; margin-bottom: 14px; font-weight: 400;
+  }
+  .mission-block p { font-size: 15px; color: #94a3b8; line-height: 1.8; margin: 0; }
+
+  /* ── CONTACT PAGE ── */
+  .contact-hero {
+    position: relative; min-height: 360px;
+    display: flex; align-items: center; overflow: hidden;
+  }
+  .contact-hero-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=1800&q=85&auto=format&fit=crop');
+    background-size: cover; background-position: center;
+  }
+  .contact-hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(100deg, rgba(10,18,32,0.92) 50%, rgba(10,18,32,0.55) 100%);
+  }
+  .contact-hero-inner {
+    position: relative; z-index: 2;
+    padding: 80px 5%; max-width: 1100px; margin: 0 auto;
+  }
+  .contact-hero-inner .section-label { color: #93c5fd; }
+  .contact-hero-inner h1 { color: white; margin-bottom: 14px; }
+  .contact-hero-inner p { font-size: 18px; color: rgba(255,255,255,0.72); max-width: 460px; line-height: 1.8; }
+
+  /* ── CONTACT INFO CARDS ── */
+  .contact-cards-section {
+    padding: 80px 5%;
+    max-width: 900px; margin: 0 auto;
+  }
+  .contact-cards-section > .section-label { display: block; margin-bottom: 12px; }
+  .contact-cards-section > h2 { margin-bottom: 10px; }
+  .contact-cards-section > p {
+    font-size: 16px; color: var(--text-mid); margin-bottom: 48px; line-height: 1.7;
+  }
+  .contact-cards {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .contact-card {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 32px 28px;
+    display: flex; flex-direction: column; gap: 14px;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .contact-card:hover {
+    box-shadow: 0 6px 24px rgba(15,25,35,0.08);
+    transform: translateY(-2px);
+  }
+  .contact-card-icon {
+    width: 48px; height: 48px;
+    background: var(--accent-light);
+    border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .contact-card-icon svg { width: 22px; height: 22px; color: var(--accent); }
+  .contact-card-label {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.09em; text-transform: uppercase;
+    color: var(--text-light);
+  }
+  .contact-card-value {
+    font-size: 17px; font-weight: 500;
+    color: var(--navy); text-decoration: none;
+    line-height: 1.4;
+    word-break: break-all;
+  }
+  a.contact-card-value:hover { color: var(--accent); }
+  .contact-card-desc { font-size: 13px; color: var(--text-light); line-height: 1.6; }
+
+  /* ── POLICY PAGES ── */
+  .policy-hero {
+    background: var(--bg-soft); padding: 60px 5% 50px;
+    border-bottom: 1px solid var(--border);
+  }
+  .policy-content { max-width: 780px; margin: 0 auto; padding: 60px 5%; }
+  .policy-content h3 {
+    font-size: 18px; font-weight: 600; color: var(--navy);
+    margin: 36px 0 12px;
+  }
+  .policy-content h3:first-child { margin-top: 0; }
+  .policy-content p { font-size: 15px; color: var(--text-mid); line-height: 1.8; margin-bottom: 14px; }
+  .policy-content ul { padding-left: 20px; margin-bottom: 14px; }
+  .policy-content li { font-size: 15px; color: var(--text-mid); line-height: 1.8; margin-bottom: 6px; }
+
+  /* ── FOOTER ── */
+  footer { background: var(--navy); padding: 56px 5% 32px; }
+  .footer-top {
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 48px; padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 32px;
+  }
+  .footer-brand .logo { display: block; margin-bottom: 14px; color: white; }
+  .footer-brand p { font-size: 14px; color: #94a3b8; line-height: 1.7; max-width: 280px; }
+  .footer-col h4 {
+    font-size: 12px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    color: #64748b; margin-bottom: 16px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; }
+  .footer-col a { font-size: 14px; color: #94a3b8; text-decoration: none; transition: color 0.2s; }
+  .footer-col a:hover { color: white; }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-bottom p { font-size: 13px; color: #64748b; }
+  .footer-badge {
+    font-size: 12px; color: #475569;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 4px 12px; border-radius: 100px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .nav-links {
+      display: none; flex-direction: column;
+      position: absolute; top: 68px; left: 0; right: 0;
+      background: white; border-bottom: 1px solid var(--border);
+      padding: 16px 5%; gap: 0;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links li { border-bottom: 1px solid var(--border); }
+    .nav-links a { display: block; padding: 12px 0; }
+    .hamburger { display: flex; }
+    .about-strip-inner, .about-content, .why-layout, .contact-cards { grid-template-columns: 1fr; gap: 32px; }
+    .footer-top { grid-template-columns: 1fr; gap: 32px; }
+    .about-img-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+    .about-img-grid img { height: 200px; }
+    .cta-banner-inner { flex-direction: column; text-align: center; }
+    .about-img-badge { left: 0; bottom: -16px; }
+    .contact-cards-section { padding: 60px 5%; }
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-in { opacity: 0; transform: translateY(16px); animation: fadeUp 0.55s ease forwards; }
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+  .fade-in:nth-child(1) { animation-delay: 0.05s; }
+  .fade-in:nth-child(2) { animation-delay: 0.13s; }
+  .fade-in:nth-child(3) { animation-delay: 0.21s; }
+  .fade-in:nth-child(4) { animation-delay: 0.29s; }
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <a class="logo" href="#" onclick="showPage('home')">TRADI<span>WO</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#" onclick="showPage('home')" class="active" id="nav-home">Home</a></li>
+    <li><a href="#" onclick="showPage('about')" id="nav-about">About</a></li>
+    <li><a href="#" onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+    <li><a href="#" onclick="showPage('contact')" class="nav-cta">Get in Touch</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ══════════════════ PAGE: HOME ══════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-inner">
+      <div class="hero-tag fade-in">US-Registered Company</div>
+      <h1 class="fade-in">Global E-Commerce<br>Solutions</h1>
+      <p class="fade-in">TRADIWO LLC is a modern e-commerce company delivering high-quality products to customers worldwide through reliable sourcing and global logistics partnerships.</p>
+      <div class="hero-btns fade-in">
+        <a class="btn btn-primary" href="#" onclick="showPage('contact')">Contact Us →</a>
+        <a class="btn btn-white" href="#" onclick="showPage('about')">About TRADIWO</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trust bar -->
+  <div class="trust-bar">
+    <div class="trust-item">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+      US-Registered LLC
+    </div>
+    <div class="trust-item">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      Global Operations
+    </div>
+    <div class="trust-item">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+      Verified Suppliers
+    </div>
+    <div class="trust-item">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      Customer-First Service
+    </div>
+  </div>
+
+  <!-- About Strip -->
+  <section class="about-strip">
+    <div class="about-strip-inner">
+      <div class="about-strip-text">
+        <div class="section-label">Who We Are</div>
+        <h2>Built for modern global commerce</h2>
+        <p>TRADIWO LLC is a US-registered e-commerce company specializing in online retail and product distribution. We work with global suppliers and logistics partners to deliver products efficiently to customers worldwide.</p>
+        <p>Our operations are built around reliability, customer satisfaction, and efficient fulfillment — ensuring every order meets the standards our customers expect.</p>
+        <div class="stat-row" style="margin-bottom:28px;">
+          <div><div class="stat-num">Global</div><div class="stat-desc">Market reach</div></div>
+          <div><div class="stat-num">USA</div><div class="stat-desc">Registered entity</div></div>
+          <div><div class="stat-num">24/7</div><div class="stat-desc">Operations</div></div>
+        </div>
+        <a class="btn btn-outline" href="#" onclick="showPage('about')">Learn more about us</a>
+      </div>
+      <div class="about-strip-visual">
+        <!-- Warehouse / logistics image -->
+        <img class="about-img-main"
+          src="https://images.unsplash.com/photo-1612103198005-b238154f4590?w=960&q=85&auto=format&fit=crop"
+          alt="Package delivery to customer door" loading="lazy">
+        <div class="about-img-badge">
+          <div class="about-img-badge-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          </div>
+          <div>
+            <div class="about-img-badge-num">Worldwide</div>
+            <div class="about-img-badge-label">Delivery Network</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section>
+    <div style="max-width:1100px;margin:0 auto;">
+      <div class="section-label">What We Do</div>
+      <h2>End-to-end e-commerce services</h2>
+      <p class="section-sub">From sourcing to delivery, TRADIWO manages the full retail lifecycle with precision and accountability.</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <!-- Online retail / shopping -->
+          <img class="service-card-img"
+            src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&q=85&auto=format&fit=crop"
+            alt="Online shopping" loading="lazy">
+          <div class="service-card-body">
+            <div class="service-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+            </div>
+            <h3>Online Retail</h3>
+            <p>We operate multi-channel online retail storefronts, offering curated product selections to customers across major markets including the US and Europe.</p>
+          </div>
+        </div>
+        <div class="service-card">
+          <!-- Product / packages -->
+          <img class="service-card-img"
+            src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=800&q=85&auto=format&fit=crop"
+            alt="Product sourcing" loading="lazy">
+          <div class="service-card-body">
+            <div class="service-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+            <h3>Product Sourcing</h3>
+            <p>Our sourcing team identifies and qualifies high-demand products from verified global suppliers, ensuring quality standards and competitive pricing.</p>
+          </div>
+        </div>
+        <div class="service-card">
+          <!-- Shipping containers / cargo -->
+          <img class="service-card-img"
+            src="https://images.unsplash.com/photo-1578345436693-21a108a6a74b?w=800&q=85&auto=format&fit=crop"
+            alt="Package delivered to door" loading="lazy">
+          <div class="service-card-body">
+            <div class="service-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+            </div>
+            <h3>Global Fulfillment</h3>
+            <p>Through partnerships with international logistics providers, we ensure reliable, trackable delivery to customers in the US, Europe, Middle East, and beyond.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Us -->
+  <section class="why-section">
+    <div class="why-layout">
+      <!-- Professional business image -->
+      <img class="why-img"
+        src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=960&q=85&auto=format&fit=crop"
+        alt="Professional business operations" loading="lazy">
+      <div>
+        <div class="section-label">Why TRADIWO</div>
+        <h2>Principles that drive us</h2>
+        <p class="section-sub">Our business is built on three core commitments that define every customer and partner interaction.</p>
+        <div class="why-grid">
+          <div class="why-card">
+            <div class="why-num">01</div>
+            <div>
+              <h3>Reliable Operations</h3>
+              <p>Consistent standards, established supplier relationships, and clear internal processes that ensure predictable outcomes every time.</p>
+            </div>
+          </div>
+          <div class="why-card">
+            <div class="why-num">02</div>
+            <div>
+              <h3>Customer-Focused</h3>
+              <p>Every decision prioritizes the end customer. From product selection to packaging, quality and satisfaction guide our approach.</p>
+            </div>
+          </div>
+          <div class="why-card">
+            <div class="why-num">03</div>
+            <div>
+              <h3>Fast Logistics</h3>
+              <p>We partner with trusted international carriers to provide efficient, trackable shipping — minimizing transit times worldwide.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <div class="cta-banner">
+    <div class="cta-banner-bg"></div>
+    <div class="cta-banner-overlay"></div>
+    <div class="cta-banner-inner">
+      <div>
+        <h2 style="margin-bottom:10px;">Have a question?</h2>
+        <p>Contact us and our team will get back to you within one business day.</p>
+      </div>
+      <a class="btn btn-white" href="#" onclick="showPage('contact')" style="white-space:nowrap;">Contact Us →</a>
+    </div>
+  </div>
+
+</div><!-- /page-home -->
+
+<!-- ══════════════════ PAGE: ABOUT ══════════════════ -->
+<div class="page" id="page-about">
+
+  <div class="about-hero">
+    <div class="about-hero-bg"></div>
+    <div class="about-hero-overlay"></div>
+    <div class="about-hero-inner">
+      <div class="section-label">About Us</div>
+      <h1>Who is TRADIWO LLC</h1>
+      <p>A US-registered e-commerce company built around reliable global retail operations.</p>
+    </div>
+  </div>
+
+  <section style="padding:48px 5% 0;">
+    <div class="about-img-grid">
+      <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=960&q=85&auto=format&fit=crop" alt="Products ready to ship" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=640&q=85&auto=format&fit=crop" alt="Parcel packaging" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1526178613658-3f1622045557?w=640&q=85&auto=format&fit=crop" alt="Delivery to customer" loading="lazy">
+    </div>
+  </section>
+
+  <section>
+    <div class="about-content">
+      <div>
+        <div class="section-label">Our Story</div>
+        <h2>About TRADIWO LLC</h2>
+        <p>TRADIWO LLC is a US-registered e-commerce company specializing in online retail and product distribution. We work with global suppliers and logistics partners to deliver products efficiently to customers worldwide.</p>
+        <p>Our company was established to bridge the gap between quality global manufacturers and consumers in high-demand markets including the United States, Europe, and the Middle East. We operate with transparency and a commitment to meeting the expectations of our customers at every step.</p>
+        <p>We manage the full cycle of e-commerce operations: identifying in-demand products, qualifying suppliers, processing customer orders, and coordinating fulfillment through our logistics network. This integrated approach allows us to maintain quality control and responsive customer service.</p>
+        <p>TRADIWO LLC is structured for sustainable growth — we continuously evaluate new product categories, markets, and operational improvements to remain competitive and compliant in the markets we serve.</p>
+        <div class="mission-block">
+          <h3>Our Mission</h3>
+          <p>To deliver high-quality products to customers worldwide through reliable, transparent, and customer-focused e-commerce operations — building trust with every transaction.</p>
+        </div>
+      </div>
+      <div>
+        <div class="about-sidebar">
+          <h3>Company Details</h3>
+          <ul>
+            <li>US-Registered LLC</li>
+            <li>Global E-Commerce Operations</li>
+            <li>Online Retail</li>
+            <li>Product Sourcing</li>
+            <li>International Fulfillment</li>
+            <li>Customer Support Operations</li>
+          </ul>
+        </div>
+        <div class="about-sidebar" style="margin-top:16px;">
+          <h3>Markets Served</h3>
+          <ul>
+            <li>United States</li>
+            <li>Europe</li>
+            <li>Middle East</li>
+            <li>Global Markets</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-about -->
+
+<!-- ══════════════════ PAGE: CONTACT ══════════════════ -->
+<div class="page" id="page-contact">
+
+  <div class="contact-hero">
+    <div class="contact-hero-bg"></div>
+    <div class="contact-hero-overlay"></div>
+    <div class="contact-hero-inner">
+      <div class="section-label">Contact</div>
+      <h1>Get in Touch</h1>
+      <p>We're here to help. Reach out through any of the channels below.</p>
+    </div>
+  </div>
+
+  <div class="contact-cards-section">
+    <div class="section-label">Contact Information</div>
+    <h2>Reach out to us</h2>
+    <p>Reach out via any contact channel below — we respond within one business day.</p>
+
+    <div class="contact-cards">
+
+      <!-- Email card -->
+      <div class="contact-card">
+        <div class="contact-card-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+        </div>
+        <div class="contact-card-label">Email</div>
+        <a class="contact-card-value" href="mailto:tradiwo@gmail.com">tradiwo@gmail.com</a>
+        <div class="contact-card-desc">Send us a message and we'll respond within one business day.</div>
+      </div>
+
+      <!-- Website card -->
+      <div class="contact-card">
+        <div class="contact-card-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
+          </svg>
+        </div>
+        <div class="contact-card-label">Website</div>
+        <a class="contact-card-value" href="https://www.tradiwo.com" target="_blank" rel="noopener">www.tradiwo.com</a>
+        <div class="contact-card-desc">Visit our website for the latest information about our services and operations.</div>
+      </div>
+
+    </div>
+
+    <!-- Notice -->
+    <div style="margin-top:32px; padding:22px 24px; background:var(--bg-soft); border:1px solid var(--border); border-radius:var(--radius-lg); display:flex; gap:14px; align-items:flex-start;">
+      <svg style="width:18px;height:18px;color:var(--accent);flex-shrink:0;margin-top:2px;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      <p style="font-size:14px;color:var(--text-mid);margin:0;line-height:1.7;">TRADIWO LLC is a US-registered limited liability company engaged in e-commerce and online retail operations. All inquiries are responded to by our operations team.</p>
+    </div>
+  </div>
+
+</div><!-- /page-contact -->
+
+<!-- ══════════════════ PAGE: PRIVACY ══════════════════ -->
+<div class="page" id="page-privacy">
+  <div class="policy-hero">
+    <div style="max-width:780px;margin:0 auto;">
+      <div class="section-label">Legal</div>
+      <h1>Privacy Policy</h1>
+      <p style="color:var(--text-light);font-size:14px;margin-top:8px;">Last updated: January 2025</p>
+    </div>
+  </div>
+  <div class="policy-content">
+    <h3>1. Introduction</h3>
+    <p>TRADIWO LLC ("we," "our," or "us") is committed to protecting your personal information. This Privacy Policy explains how we collect, use, and safeguard your data when you visit our website or interact with our services.</p>
+    <h3>2. Information We Collect</h3>
+    <ul>
+      <li>Name and contact information (email address)</li>
+      <li>Order and transaction information</li>
+      <li>Shipping and delivery details</li>
+      <li>Communication records (emails, support messages)</li>
+      <li>Website usage data (via cookies and analytics tools)</li>
+    </ul>
+    <h3>3. How We Use Your Information</h3>
+    <p>We use your information to process and fulfill orders, respond to inquiries, improve our services, comply with legal obligations, and communicate important updates.</p>
+    <h3>4. Sharing of Information</h3>
+    <p>We do not sell your personal information. We may share data with trusted third-party service providers solely to fulfill orders and operate our business.</p>
+    <h3>5. Data Security</h3>
+    <p>We implement appropriate technical and organizational measures to protect your personal information against unauthorized access, alteration, or disclosure.</p>
+    <h3>6. Your Rights</h3>
+    <p>You may have rights to access, correct, or delete your personal data. Contact us at tradiwo@gmail.com to exercise these rights.</p>
+    <h3>7. Contact Us</h3>
+    <p>For privacy-related questions: <strong>tradiwo@gmail.com</strong></p>
+  </div>
+</div>
+
+<!-- ══════════════════ PAGE: TERMS ══════════════════ -->
+<div class="page" id="page-terms">
+  <div class="policy-hero">
+    <div style="max-width:780px;margin:0 auto;">
+      <div class="section-label">Legal</div>
+      <h1>Terms of Service</h1>
+      <p style="color:var(--text-light);font-size:14px;margin-top:8px;">Last updated: January 2025</p>
+    </div>
+  </div>
+  <div class="policy-content">
+    <h3>1. Acceptance of Terms</h3>
+    <p>By accessing or using TRADIWO LLC's website or services, you agree to be bound by these Terms of Service.</p>
+    <h3>2. About TRADIWO LLC</h3>
+    <p>TRADIWO LLC is a US-registered limited liability company engaged in e-commerce and online retail operations.</p>
+    <h3>3. Use of Website</h3>
+    <p>You agree to use this website only for lawful purposes and must not attempt to gain unauthorized access to any part of it.</p>
+    <h3>4. Orders and Purchases</h3>
+    <p>When placing an order, you agree to provide accurate and complete information. We reserve the right to refuse or cancel orders at our discretion.</p>
+    <h3>5. Shipping and Fulfillment</h3>
+    <p>Delivery times are estimates only. TRADIWO LLC is not responsible for delays caused by customs, weather, or other circumstances outside our control.</p>
+    <h3>6. Returns and Refunds</h3>
+    <p>We handle returns and refunds on a case-by-case basis in accordance with applicable consumer protection laws. Contact tradiwo@gmail.com for any issues.</p>
+    <h3>7. Limitation of Liability</h3>
+    <p>To the maximum extent permitted by law, TRADIWO LLC shall not be liable for any indirect, incidental, or consequential damages arising from your use of our services.</p>
+    <h3>8. Governing Law</h3>
+    <p>These terms are governed by the laws of the United States.</p>
+    <h3>9. Contact</h3>
+    <p>For questions: <strong>tradiwo@gmail.com</strong></p>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo" href="#" onclick="showPage('home')">TRADI<span style="color:#3b82f6;">WO</span></a>
+        <p>A US-registered e-commerce company delivering quality products to customers worldwide through reliable sourcing and global logistics.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('home')">Home</a></li>
+          <li><a href="#" onclick="showPage('about')">About</a></li>
+          <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('privacy')">Privacy Policy</a></li>
+          <li><a href="#" onclick="showPage('terms')">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 TRADIWO LLC. All rights reserved.</p>
+      <span class="footer-badge">US Registered LLC</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function showPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    ['home','about','contact'].forEach(n => {
+      const el = document.getElementById('nav-' + n);
+      if (el) el.classList.toggle('active', n === name);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.getElementById('navLinks').classList.remove('open');
+  }
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+</script>
+</body>
+</html>
